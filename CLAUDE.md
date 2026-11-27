@@ -92,5 +92,22 @@ HANDOFF.md contiene: step corrente; stato effettivo del progetto; file creati e 
 
 Aggiornare HANDOFF.md **durante** lo sviluppo, non solo alla fine. Se il budget della sessione è insufficiente: completare un sotto-obiettivo funzionante, registrare lo stato e fermarsi senza compromettere il progetto.
 
-## 9. Stato iniziale
-Documentazione iniziale preparata. L'implementazione NON è iniziata: attendere il prompt dello STEP 01.
+## 9. Modalità di lavoro e consegna (decisa dall'utente)
+- Claude non ha accesso diretto al repository GitHub (https://github.com/momobenka/broken-city.git).
+- Claude crea i file e li consegna all'utente, che li carica su GitHub.
+- Ogni volta che un file viene aggiornato, Claude lo consegna **completo** (mai diff o frammenti), così l'utente lo sostituisce per intero.
+- Non dichiarare mai commit/push come eseguiti: li fa l'utente.
+- Se l'ambiente non contiene Godot, lo si dichiara e i test non eseguibili vanno registrati come NON eseguiti.
+
+## 10. Convenzioni di codice (fissate nello STEP 01)
+- GDScript tipizzato: ogni variabile, parametro e funzione con tipo; `untyped_declaration` attivo come warning in project.godot.
+- Mai `:=` su espressioni che restituiscono Variant (es. `Dictionary.get`): usare un tipo esplicito.
+- Indentazione con tab; file UTF-8, fine riga LF (`.editorconfig`, `.gitattributes`).
+- Cartelle e file in `snake_case`; scene `.tscn` in `PascalCase`; `class_name` solo per tipi riusabili.
+- Gli autoload sono quattro e non vanno aumentati senza motivazione in ARCHITECTURE.md: `Events`, `EntityRegistry`, `GameState`, `InputBindings`.
+- Eventi tra sistemi: sempre tramite `Events.publish_*`. Layer di collisione: sempre tramite `CollisionLayers`. Azioni di input: sempre tramite `InputActions`.
+- Nuove entità persistenti: componente `PersistentId` (ID statico per il mondo, generato per lo spawn).
+- Le interfacce dei sistemi futuri stanno in `core/contracts/`; non reimplementarle altrove.
+
+## 11. Stato corrente
+Vedi HANDOFF.md e PROGRESS.md. Ultimo step implementato: STEP 01 (fondamenta tecniche), in attesa di verifica in Godot. Non iniziare lo STEP 02 finché non viene richiesto.

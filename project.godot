@@ -1,0 +1,52 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="BROKEN CITY"
+config/description="Open world sandbox 3D in terza persona (Godot 4.x)."
+run/main_scene="res://world/World.tscn"
+config/features=PackedStringArray("4.3", "Forward Plus")
+
+[autoload]
+
+Events="*res://core/events/events.gd"
+EntityRegistry="*res://core/ids/entity_registry.gd"
+GameState="*res://core/game_state/game_state.gd"
+InputBindings="*res://core/input/input_bindings.gd"
+
+[debug]
+
+gdscript/warnings/untyped_declaration=1
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+
+[layer_names]
+
+3d_physics/layer_1="terrain"
+3d_physics/layer_2="world_static"
+3d_physics/layer_3="world_dynamic"
+3d_physics/layer_4="player"
+3d_physics/layer_5="npc"
+3d_physics/layer_6="vehicle"
+3d_physics/layer_7="animal"
+3d_physics/layer_8="projectile"
+3d_physics/layer_9="interactable"
+3d_physics/layer_10="trigger"
+3d_physics/layer_11="sensor"
+3d_physics/layer_12="camera_occluder"
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=2
+lights_and_shadows/directional_shadow/size=4096

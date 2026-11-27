@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://world/world.gd" id="1_world"]
+[ext_resource type="PackedScene" path="res://world/test/TestArena.tscn" id="2_arena"]
+[ext_resource type="PackedScene" path="res://tools/debug/DebugFreeCamera.tscn" id="3_camera"]
+[ext_resource type="PackedScene" path="res://tools/debug/DebugOverlay.tscn" id="4_overlay"]
+
+[node name="World" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="Level" type="Node3D" parent="."]
+
+[node name="TestArena" parent="Level" instance=ExtResource("2_arena")]
+
+[node name="DebugTools" type="Node3D" parent="."]
+
+[node name="DebugFreeCamera" parent="DebugTools" instance=ExtResource("3_camera")]
+
+[node name="DebugOverlay" parent="." instance=ExtResource("4_overlay")]
